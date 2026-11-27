@@ -1,0 +1,138 @@
+{
+  "discoverySha256": "f02dab254997b0e8031a533d00f2db5603aed026ae7e8491f6ca059d6cc3aa66",
+  "assessed": [
+    {
+      "team": "FENNEL HOTELAVA",
+      "map": "haven",
+      "ability": "trapwire",
+      "freshPair": true,
+      "measured": 34,
+      "rate": 0.4117647058823529,
+      "eligible": 4,
+      "aboveHalf": 2,
+      "admitted": false
+    },
+    {
+      "team": "100 Thieves",
+      "map": "icebox",
+      "ability": "turret",
+      "freshPair": true,
+      "measured": 36,
+      "rate": 0.5,
+      "eligible": 3,
+      "aboveHalf": 0,
+      "admitted": false
+    },
+    {
+      "team": "Cloud9 GC",
+      "map": "lotus",
+      "ability": "shear",
+      "freshPair": true,
+      "measured": 40,
+      "rate": 0.25,
+      "eligible": 4,
+      "aboveHalf": 0,
+      "admitted": false
+    },
+    {
+      "team": "Pão com Rato",
+      "map": "haven",
+      "ability": "turret",
+      "freshPair": true,
+      "measured": 35,
+      "rate": 0.5142857142857142,
+      "eligible": 3,
+      "aboveHalf": 1,
+      "admitted": false
+    },
+    {
+      "team": "SwimTrek Blue",
+      "map": "fracture",
+      "ability": "trademark",
+      "freshPair": true,
+      "measured": 26,
+      "rate": 0.6538461538461539,
+      "eligible": 2,
+      "aboveHalf": 1,
+      "admitted": false
+    },
+    {
+      "team": "G2 Esports",
+      "map": "ascent",
+      "ability": "shear",
+      "freshPair": false,
+      "measured": 56,
+      "rate": 0.26785714285714285,
+      "eligible": 6,
+      "aboveHalf": 1,
+      "admitted": false
+    },
+    {
+      "team": "Barça eSports",
+      "map": "haven",
+      "ability": "turret",
+      "freshPair": false,
+      "measured": 45,
+      "rate": 0.37777777777777777,
+      "eligible": 4,
+      "aboveHalf": 0,
+      "admitted": false
+    },
+    {
+      "team": "Corinthians Esports (2)",
+      "map": "haven",
+      "ability": "trapwire",
+      "freshPair": false,
+      "measured": 51,
+      "rate": 0.2549019607843137,
+      "eligible": 5,
+      "aboveHalf": 0,
+      "admitted": false
+    },
+    {
+      "team": "MYVRA",
+      "map": "haven",
+      "ability": "trapwire",
+      "freshPair": false,
+      "measured": 60,
+      "rate": 0.25,
+      "eligible": 6,
+      "aboveHalf": 0,
+      "admitted": false
+    },
+    {
+      "team": "MYVRA",
+      "map": "pearl",
+      "ability": "turret",
+      "freshPair": false,
+      "measured": 37,
+      "rate": 0.43243243243243246,
+      "eligible": 3,
+      "aboveHalf": 2,
+      "admitted": false
+    },
+    {
+      "team": "Stray Cats (2)",
+      "map": "haven",
+      "ability": "trapwire",
+      "freshPair": false,
+      "measured": 60,
+      "rate": 0.4166666666666667,
+      "eligible": 5,
+      "aboveHalf": 1,
+      "admitted": false
+    },
+    {
+      "team": ":3",
+      "map": "pearl",
+      "ability": "shear",
+      "freshPair": false,
+      "measured": 36,
+      "rate": 0.2222222222222222,
+      "eligible": 3,
+      "aboveHalf": 0,
+      "admitted": false
+    }
+  ],
+  "admittedCount": 0
+}
