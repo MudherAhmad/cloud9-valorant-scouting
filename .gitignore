@@ -1,0 +1,4 @@
+.local/
+.idea/workspace.xml
+*.zst
+*.jsonl

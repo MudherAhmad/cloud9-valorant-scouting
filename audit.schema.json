@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VALORANT pre-match scouting audit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "source", "definition", "policy", "definition_locked_at", "windows", "rounds", "verdict"],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "revision"],
+      "properties": {
+        "kind": { "enum": ["synthetic", "grid_starter"] },
+        "revision": { "$ref": "#/$defs/id" }
+      }
+    },
+    "definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["habit_id", "habit_type", "team_id", "map_id", "side", "zone_id", "rule_version"],
+      "properties": {
+        "habit_id": { "$ref": "#/$defs/id" },
+        "habit_type": { "enum": ["operator_opening", "defensive_utility_cast"] },
+        "team_id": { "$ref": "#/$defs/id" },
+        "map_id": { "$ref": "#/$defs/id" },
+        "side": { "const": "defender" },
+        "zone_id": { "$ref": "#/$defs/id" },
+        "rule_version": { "$ref": "#/$defs/id" }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min_series_per_window", "min_measurable_rounds_per_window", "min_coverage", "min_actionable_rate", "max_stable_drop", "min_shift_drop"],
+      "properties": {
+        "min_series_per_window": { "type": "integer", "minimum": 2 },
+        "min_measurable_rounds_per_window": { "type": "integer", "minimum": 1 },
+        "min_coverage": { "$ref": "#/$defs/rate" },
+        "min_actionable_rate": { "$ref": "#/$defs/rate" },
+        "max_stable_drop": { "$ref": "#/$defs/rate" },
+        "min_shift_drop": { "$ref": "#/$defs/rate" }
+      }
+    },
+    "definition_locked_at": { "$ref": "#/$defs/boundary" },
+    "windows": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["discovery", "validation"],
+      "properties": {
+        "discovery": { "$ref": "#/$defs/window" },
+        "validation": { "$ref": "#/$defs/window" }
+      }
+    },
+    "rounds": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/round" }
+    },
+    "verdict": {
+      "oneOf": [
+        { "$ref": "#/$defs/supported" },
+        { "$ref": "#/$defs/shifted" },
+        { "$ref": "#/$defs/insufficient" }
+      ]
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "minLength": 1 },
+    "count": { "type": "integer", "minimum": 0 },
+    "rate": { "type": "number", "minimum": 0, "maximum": 1 },
+    "boundary": { "type": "string", "format": "date-time", "pattern": "Z$" },
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_inclusive", "end_exclusive", "series", "counts"],
+      "properties": {
+        "start_inclusive": { "$ref": "#/$defs/boundary" },
+        "end_exclusive": { "$ref": "#/$defs/boundary" },
+        "series": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["series_id", "started_at"],
+            "properties": {
+              "series_id": { "$ref": "#/$defs/id" },
+              "started_at": { "$ref": "#/$defs/boundary" }
+            }
+          }
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["matched", "contradicted", "missing_coverage", "out_of_scope"],
+          "properties": {
+            "matched": { "$ref": "#/$defs/count" },
+            "contradicted": { "$ref": "#/$defs/count" },
+            "missing_coverage": { "$ref": "#/$defs/count" },
+            "out_of_scope": { "$ref": "#/$defs/count" }
+          }
+        }
+      }
+    },
+    "round": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["window", "series_id", "session", "game_id", "round_number", "outcome"],
+      "properties": {
+        "window": { "enum": ["discovery", "validation"] },
+        "series_id": { "$ref": "#/$defs/id" },
+        "session": { "type": "integer", "minimum": 1 },
+        "game_id": { "$ref": "#/$defs/id" },
+        "round_number": { "type": "integer", "minimum": 1 },
+        "outcome": { "enum": ["matched", "contradicted", "missing_coverage", "out_of_scope"] },
+        "reason": { "$ref": "#/$defs/id" },
+        "context": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "economy": { "enum": ["full_buy", "partial_buy", "eco", "unknown"] },
+            "patch": { "$ref": "#/$defs/id" },
+            "lineup_id": { "$ref": "#/$defs/id" }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "outcome": { "enum": ["missing_coverage", "out_of_scope"] } } },
+          "then": { "required": ["reason"] }
+        }
+      ]
+    },
+    "supported": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "coaching_action"],
+      "properties": {
+        "status": { "enum": ["CONFIRMED", "EMERGING"] },
+        "coaching_action": { "const": "ADOPT_DRILL" }
+      }
+    },
+    "shifted": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "coaching_action"],
+      "properties": {
+        "status": { "const": "SHIFTED" },
+        "coaching_action": { "const": "ADJUST_DRILL" }
+      }
+    },
+    "insufficient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "coaching_action", "reason"],
+      "properties": {
+        "status": { "const": "INSUFFICIENT" },
+        "coaching_action": { "const": "DEFER_DRILL" },
+        "reason": { "enum": ["low_coverage", "too_few_rounds", "too_few_series", "discovery_below_actionable_rate", "inconclusive_change"] }
+      }
+    }
+  }
+}

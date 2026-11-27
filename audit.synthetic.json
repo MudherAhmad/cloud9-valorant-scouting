@@ -1,0 +1,51 @@
+{
+  "schema_version": "0.1.0",
+  "source": { "kind": "synthetic", "revision": "fixture-v1" },
+  "definition": {
+    "habit_id": "demo-opening",
+    "habit_type": "operator_opening",
+    "team_id": "demo-team",
+    "map_id": "demo-map",
+    "side": "defender",
+    "zone_id": "demo-zone",
+    "rule_version": "synthetic-rule-v1"
+  },
+  "policy": {
+    "min_series_per_window": 2,
+    "min_measurable_rounds_per_window": 2,
+    "min_coverage": 0.6,
+    "min_actionable_rate": 0.7,
+    "max_stable_drop": 0.1,
+    "min_shift_drop": 0.3
+  },
+  "definition_locked_at": "2026-11-27T09:00:00Z",
+  "windows": {
+    "discovery": {
+      "start_inclusive": "2026-01-01T00:00:00Z",
+      "end_exclusive": "2026-02-01T00:00:00Z",
+      "series": [
+        { "series_id": "d1", "started_at": "2026-01-03T00:00:00Z" },
+        { "series_id": "d2", "started_at": "2026-01-10T00:00:00Z" }
+      ],
+      "counts": { "matched": 2, "contradicted": 0, "missing_coverage": 0, "out_of_scope": 0 }
+    },
+    "validation": {
+      "start_inclusive": "2026-02-01T00:00:00Z",
+      "end_exclusive": "2026-03-01T00:00:00Z",
+      "series": [
+        { "series_id": "v1", "started_at": "2026-02-02T00:00:00Z" },
+        { "series_id": "v2", "started_at": "2026-02-04T00:00:00Z" }
+      ],
+      "counts": { "matched": 1, "contradicted": 1, "missing_coverage": 1, "out_of_scope": 1 }
+    }
+  },
+  "rounds": [
+    { "window": "discovery", "series_id": "d1", "session": 1, "game_id": "g1", "round_number": 2, "outcome": "matched" },
+    { "window": "discovery", "series_id": "d2", "session": 1, "game_id": "g2", "round_number": 8, "outcome": "matched" },
+    { "window": "validation", "series_id": "v1", "session": 1, "game_id": "g3", "round_number": 5, "outcome": "matched" },
+    { "window": "validation", "series_id": "v1", "session": 1, "game_id": "g3", "round_number": 7, "outcome": "missing_coverage", "reason": "missing_opening_positions" },
+    { "window": "validation", "series_id": "v2", "session": 1, "game_id": "g4", "round_number": 3, "outcome": "contradicted", "context": { "economy": "full_buy" } },
+    { "window": "validation", "series_id": "v2", "session": 1, "game_id": "g4", "round_number": 10, "outcome": "out_of_scope", "reason": "operator_absence_verified" }
+  ],
+  "verdict": { "status": "SHIFTED", "coaching_action": "ADJUST_DRILL" }
+}

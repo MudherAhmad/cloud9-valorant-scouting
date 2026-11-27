@@ -1,0 +1,14 @@
+{
+  "manifestSha256": "b69dcd92e35b3e70901bbcb7737815fa4f6c1ae191b1ea12060092fbe0a96d70",
+  "sourceRevision": "af2355877299e99b27e247951415e6fb5a40fc82",
+  "code": {
+    "prospective.mjs": "2dcc53a44d076b3ba35328c43bcf2c7fa1b78b65587877e91d534ea440426675",
+    "scan.mjs": "39bece5036f6b8ad05c6b52b3d66904c1b0e5bd477e65a6ce6b9450762bdea6a",
+    "grid.mjs": "42363ee19e8e390611cc3c2cdb75d8f81467ebdf7d1d0e20b2cf3f3422b20200"
+  },
+  "metadataEligible": 45,
+  "priorExposureExcluded": 335,
+  "planned": 12,
+  "freshPairs": 5,
+  "reservedSeries": 48
+}
