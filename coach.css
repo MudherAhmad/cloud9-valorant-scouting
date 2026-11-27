@@ -1,0 +1,71 @@
+:root {
+  color-scheme: dark;
+  --base: #10191c;
+  --panel: #18272a;
+  --line: #394e50;
+  --text: #eef4ed;
+  --dim: #abc0bc;
+  --mint: #84ead3;
+  --amber: #ffcd87;
+  font: 16px/1.48 "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--base);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.top {
+  display: flex; justify-content: space-between; align-items: center; gap: .75rem;
+  border-bottom: 1px solid var(--line); padding: 1rem max(1.25rem, calc((100% - 1120px) / 2));
+  font-weight: 650;
+}
+.brand-mark { display: inline-block; color: var(--mint); font-size: 1.75rem; vertical-align: middle; margin-right: .25rem; }
+.import { position: relative; border: 1px solid var(--line); border-radius: .45rem; padding: .5rem .75rem; cursor: pointer; }
+.import:focus-within { outline: 2px solid var(--mint); outline-offset: 3px; }
+.import input { width: 1px; height: 1px; opacity: 0; position: absolute; }
+main { max-width: 1160px; margin: auto; padding: clamp(1.25rem, 3vw, 2rem); }
+.page-head { display: flex; justify-content: space-between; gap: 1rem; align-items: end; margin: 1.25rem 0 2rem; }
+.eyebrow { color: var(--mint); font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 650; margin: 0; }
+h1 { margin: .35rem 0 0; font-size: clamp(2.15rem, 5vw, 4.25rem); letter-spacing: -.055em; line-height: 1.02; }
+h2 { font-size: 1.35rem; margin: 0; letter-spacing: -.025em; }
+label { display: block; color: var(--dim); font-size: .82rem; margin-bottom: .25rem; }
+select, input[type="number"] {
+  font: inherit; color: var(--text); background: var(--base); border: 1px solid var(--line);
+  padding: .5rem .7rem; border-radius: .35rem; max-width: 100%;
+}
+#file-status { color: var(--dim); font-size: .8rem; margin: .4rem 0 0; }
+.overview { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; align-items: start; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: .8rem; padding: 1.2rem; }
+.panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem .75rem; }
+#case-meta, .sub, .caption { color: var(--dim); font-size: .85rem; }
+.sub { margin: .55rem 0 1.25rem; }
+.chart { display: grid; gap: 1rem; }
+.metric-head { display: flex; justify-content: space-between; gap: .5rem; font-size: .9rem; }
+.metric-head strong { font-variant-numeric: tabular-nums; }
+.bar { height: .6rem; border-radius: .15rem; overflow: hidden; background: #2f4345; position: relative; margin: .35rem 0; }
+.bar::after { content: ""; height: 100%; position: absolute; top: 0; left: 50%; border-left: 1px dashed #eff4ed; }
+.bar span { display: block; height: 100%; background: var(--mint); }
+.bar.is-weak span { background: var(--amber); }
+.metric-caption { font-size: .78rem; color: var(--dim); }
+.decision { border-top: 3px solid var(--mint); }
+.decision.is-defer { border-top-color: var(--amber); }
+.decision.is-defer .eyebrow { color: var(--amber); }
+.decision h2 { margin: .35rem 0 1rem; font-size: clamp(1.65rem, 2.8vw, 2.35rem); line-height: 1.04; }
+dl { margin: 0; }
+dt { font-weight: 650; margin: .65rem 0 .1rem; }
+dd { color: var(--dim); margin: 0; }
+.evidence { margin-top: 1rem; }
+summary { cursor: pointer; font-weight: 650; font-size: 1.25rem; }
+.filters { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .87rem; }
+caption { text-align: left; color: var(--dim); margin-bottom: .35rem; }
+th, td { padding: .5rem .65rem; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.rounds { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .5rem; }
+.rounds details { border: 1px solid var(--line); border-radius: .4rem; padding: .5rem .65rem; }
+.rounds summary { font-size: .85rem; }
+.rounds p { color: var(--dim); font-size: .8rem; overflow-wrap: anywhere; }
+@media (max-width: 690px) {
+  .overview { grid-template-columns: 1fr; }
+  .page-head { flex-direction: column; align-items: start; }
+  .desktop { display: none; }
+}

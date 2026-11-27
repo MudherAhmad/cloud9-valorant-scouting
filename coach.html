@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VALORANT Scouting · Coach Review</title>
+  <link rel="stylesheet" href="coach.css">
+  <script defer src="stats.js"></script>
+  <script defer src="coach.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div><span class="brand-mark" aria-hidden="true">⌖</span> VALORANT Scouting</div>
+    <label class="import">Open local audit <input id="audit-file" type="file" accept=".json,application/json"></label>
+  </header>
+  <main>
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Match preparation</p>
+        <h1>Is this setup still<br class="desktop"> worth drilling?</h1>
+      </div>
+      <div>
+        <label for="case-picker">Scouting case</label>
+        <select id="case-picker"></select>
+        <p id="file-status" role="status"></p>
+      </div>
+    </div>
+    <div class="overview">
+      <section class="panel" aria-labelledby="signal-title">
+        <div class="panel-head"><h2 id="signal-title">Habit frequency</h2><span id="case-meta"></span></div>
+        <p class="sub" id="definition"></p>
+        <div class="chart" id="chart"></div>
+        <p class="caption">Share of measurable rounds with a cast from the locked area. The dashed marker is 50%.</p>
+      </section>
+      <section class="panel decision" aria-labelledby="decision-title">
+        <p class="eyebrow">Coach decision</p>
+        <h2 id="decision-title"></h2>
+        <dl id="card"></dl>
+      </section>
+    </div>
+    <details class="panel evidence" open>
+      <summary>How was this calculated?</summary>
+      <div class="filters">
+        <div><label for="period">Period</label><select id="period"></select></div>
+        <div><label for="outcome">Round evidence</label>
+          <select id="outcome">
+            <option value="all">All measured or missing</option>
+            <option value="supporting">Supporting</option>
+            <option value="contradicting">Contradicting</option>
+            <option value="missing">Missing coverage</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption id="series-title">Series breakdown</caption>
+          <thead><tr><th scope="col">Series</th><th scope="col">Supporting</th><th scope="col">Contradicting</th><th scope="col">Missing</th><th scope="col">Agent absent</th><th scope="col">Context</th></tr></thead>
+          <tbody id="series"></tbody>
+        </table>
+      </div>
+      <p class="caption" id="series-note"></p>
+      <p class="caption" id="round-status"></p>
+      <div id="rounds" class="rounds"></div>
+    </details>
+  </main>
+</body>
+</html>

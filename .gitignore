@@ -1,4 +1,5 @@
 .local/
 .idea/workspace.xml
+.idea/.gitignore
 *.zst
 *.jsonl

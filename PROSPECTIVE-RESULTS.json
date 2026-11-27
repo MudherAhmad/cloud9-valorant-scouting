@@ -1,0 +1,17 @@
+{
+  "validationSha256": "6f29a1065e97d4233c77f94a35005e2919733fee8ccfbfeea3aec28f71bf0ed9",
+  "assessed": 12,
+  "admitted": 0,
+  "tested": 0,
+  "reservedSeriesUnopened": 48,
+  "primaryCase": null,
+  "showcase": {
+    "team": "Ghost Gaming",
+    "map": "Haven",
+    "decision": "DEFER_COVERAGE",
+    "measurableRounds": 19,
+    "supportingRounds": 7,
+    "agentAbsentRounds": 25,
+    "measurableSeries": 1
+  }
+}
