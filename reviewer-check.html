@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coach workspace · Reviewer check</title>
+  <link rel="stylesheet" href="coach.css">
+  <script defer src="review-evidence.js"></script>
+  <script defer src="reviewer-check.js"></script>
+</head>
+<body>
+  <header class="top">VALORANT Scouting · Reviewer check</header>
+  <main>
+    <h1 id="review-page-title">Try two coaching tasks</h1>
+    <p id="review-dataset" class="caption" hidden>Synthetic evidence exercise · fictional matches</p>
+    <p id="review-intro">Use a fresh browser profile and one review method. The evidence opens in a second tab. Return here to record each answer.</p>
+    <section class="panel" id="start-panel">
+      <label for="review-mode">Review method</label>
+      <select id="review-mode">
+        <option value="workspace">Scouting workspace</option>
+        <option value="manual">Manual worksheet</option>
+      </select>
+      <p class="caption" id="review-status" role="status">Loading the review evidence…</p>
+      <a href="./" target="_blank" rel="noopener" id="start-task" class="review-start" hidden>Open evidence and start the timer</a>
+    </section>
+    <section class="panel" id="manual-evidence" aria-labelledby="manual-title" hidden>
+      <h2 id="manual-title">Series and round worksheet</h2>
+      <p id="manual-definition"></p>
+      <p id="manual-summary"></p>
+      <p id="manual-recommendation"></p>
+      <div id="manual-tables" class="table-wrap"></div>
+    </section>
+    <section class="panel evidence" id="task-panel" hidden>
+      <h2 id="task-title"></h2>
+      <p id="task-instructions"></p>
+      <form id="task-form">
+        <fieldset id="decision-fields">
+          <legend>Decision and counts</legend>
+          <label for="review-decision">Decision</label>
+          <select name="decision" id="review-decision" required>
+            <option value="">Choose a decision</option>
+            <option value="adopt">Adopt the drill</option>
+            <option value="adjust">Adjust the drill</option>
+            <option value="defer">Defer the drill</option>
+          </select>
+          <div class="board-fields">
+            <div><label for="supporting">Supporting rounds</label><input id="supporting" name="supporting" type="number" min="0" required></div>
+            <div><label for="measurable">Measurable rounds</label><input id="measurable" name="measurable" type="number" min="0" required></div>
+            <div><label for="series-count">Measurable series</label><input id="series-count" name="seriesCount" type="number" min="0" required></div>
+            <div><label for="agent-absent">Rounds without Cypher</label><input id="agent-absent" name="agentAbsent" type="number" min="0" required></div>
+          </div>
+        </fieldset>
+        <fieldset id="round-fields" disabled hidden>
+          <legend>Round reference</legend>
+          <div class="board-fields">
+            <div><label for="reference-series">Series ID</label><input id="reference-series" name="series" required></div>
+            <div><label for="reference-round">Round number</label><input id="reference-round" name="round" type="number" min="1" required></div>
+            <div><label for="reference-patch">Patch</label><input id="reference-patch" name="patch" required></div>
+          </div>
+        </fieldset>
+        <label for="answer" id="answer-label">Your rationale</label>
+        <textarea id="answer" rows="4" required></textarea>
+        <button type="submit" class="primary">Record answer and time</button>
+      </form>
+    </section>
+    <section class="panel evidence" id="result-panel" hidden>
+      <h2>Session results</h2>
+      <div id="result-list"></div>
+      <p class="caption">Time includes reading, inspecting the evidence, and switching tabs. Check the written answers alongside the scored fields.</p>
+      <button id="review-export" type="button">Download session results</button>
+    </section>
+  </main>
+</body>
+</html>
