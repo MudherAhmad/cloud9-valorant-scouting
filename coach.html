@@ -6,15 +6,21 @@
   <title>VALORANT Scouting · Coach Review</title>
   <link rel="stylesheet" href="coach.css">
   <script defer src="stats.js"></script>
+  <script defer src="historical-bootstrap.js"></script>
+  <script defer src="review-evidence.js"></script>
   <script defer src="coach.js"></script>
+  <script defer src="workspace.js"></script>
+  <script defer src="evidence-model.js"></script>
+  <script defer src="evidence-finder.js"></script>
 </head>
 <body>
   <header class="top">
     <div><span class="brand-mark" aria-hidden="true">⌖</span> VALORANT Scouting</div>
+    <nav aria-label="Workspace"><a href="#scouting">Scouting</a><a href="#evidence">Evidence</a><a href="#practice">Practice</a><a href="#coverage">Coverage</a></nav>
     <label class="import">Open local audit <input id="audit-file" type="file" accept=".json,application/json"></label>
   </header>
   <main>
-    <div class="page-head">
+    <div class="page-head" id="scouting">
       <div>
         <p class="eyebrow">Match preparation</p>
         <h1>Is this setup still<br class="desktop"> worth drilling?</h1>
@@ -26,20 +32,68 @@
       </div>
     </div>
     <div class="overview">
+      <section class="panel decision" aria-labelledby="decision-title">
+        <p class="eyebrow">Coach decision</p>
+        <h2 id="decision-title"></h2>
+        <p id="decision-context" class="caption"></p>
+        <dl id="card"></dl>
+        <button id="compare-rounds" type="button" aria-controls="round-comparison" hidden>Compare round evidence</button>
+        <button id="supporting-round" type="button" hidden>Inspect a supporting round</button>
+        <button id="save-card" class="primary" type="button">Save decision to practice board</button>
+        <button id="print-card" type="button">Print or save as PDF</button>
+      </section>
       <section class="panel" aria-labelledby="signal-title">
         <div class="panel-head"><h2 id="signal-title">Habit frequency</h2><span id="case-meta"></span></div>
         <p class="sub" id="definition"></p>
         <div class="chart" id="chart"></div>
-        <p class="caption">Share of measurable rounds with a cast from the locked area. The dashed marker is 50%.</p>
-      </section>
-      <section class="panel decision" aria-labelledby="decision-title">
-        <p class="eyebrow">Coach decision</p>
-        <h2 id="decision-title"></h2>
-        <dl id="card"></dl>
+        <p class="caption" id="rate-caption"></p>
       </section>
     </div>
-    <details class="panel evidence" open>
+    <section class="panel" id="round-comparison" aria-labelledby="comparison-title" hidden>
+      <h2 id="comparison-title" tabindex="-1">Compare round evidence</h2>
+      <div id="comparison-rounds" class="overview"></div>
+    </section>
+    <section class="panel evidence" aria-labelledby="finder-title">
+      <h2 id="finder-title">Find evidence in this case</h2>
+      <p class="caption">Search in English, Arabic, Spanish or Portuguese to open the relevant evidence.</p>
+      <form id="evidence-search" class="finder-form">
+        <label for="evidence-query">What do you want to inspect?</label>
+        <div><input id="evidence-query" type="search" maxlength="160" placeholder="How many rounds had no agent?" required>
+          <button type="submit">Find evidence</button></div>
+      </form>
+      <div id="finder-result" role="status"></div>
+    </section>
+    <div class="overview spatial-overview">
+      <section class="panel" aria-labelledby="zone-title">
+        <div class="panel-head"><h2 id="zone-title">Caster-position grid</h2><span id="zone-period"></span></div>
+        <p class="caption" id="grid-context"></p>
+        <figure id="haven-map" hidden>
+          <canvas id="haven-map-plot" width="1024" height="1024" role="img"></canvas>
+          <figcaption class="caption" id="haven-map-caption"></figcaption>
+        </figure>
+        <div id="zone-grid"></div>
+        <p id="zone-readout" class="caption" role="status"></p>
+        <button id="zone-filter" type="button" disabled>Show rounds in selected cell</button>
+      </section>
+      <section class="panel" aria-labelledby="selection-title">
+        <h2 id="selection-title">Agent selection and data coverage</h2>
+        <div id="selection" class="coverage-chart"></div>
+        <p id="case-source" class="caption"></p>
+      </section>
+    </div>
+    <details class="panel evidence" id="evidence" open>
       <summary>How was this calculated?</summary>
+      <p class="caption" id="measurement-scope" hidden>The GRID ability supplement provides interpolated player coordinates at the cast. Each measurable round contributes once to a cell. Rounds without the agent are counted separately.</p>
+      <section id="cast-breakdown" aria-labelledby="cast-breakdown-title" hidden>
+        <h3 id="cast-breakdown-title">Did the cast location change?</h3>
+        <p class="caption">Use rate counts any qualifying buy-phase cast. Location share uses only rounds with a qualifying cast. A round with a cast in the locked cell contributes to that cell even if it also has casts elsewhere.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Period</th><th scope="col">Any cast / measured</th><th scope="col">Locked cell / cast rounds</th><th scope="col">Only other cells</th><th scope="col">No qualifying cast</th></tr></thead>
+            <tbody id="cast-breakdown-rows"></tbody>
+          </table>
+        </div>
+      </section>
       <div class="filters">
         <div><label for="period">Period</label><select id="period"></select></div>
         <div><label for="outcome">Round evidence</label>
@@ -47,6 +101,8 @@
             <option value="all">All measured or missing</option>
             <option value="supporting">Supporting</option>
             <option value="contradicting">Contradicting</option>
+            <option value="other-cell">Cast only in other cells</option>
+            <option value="no-cast">No qualifying buy-phase cast</option>
             <option value="missing">Missing coverage</option>
           </select>
         </div>
@@ -60,7 +116,33 @@
       </div>
       <p class="caption" id="series-note"></p>
       <p class="caption" id="round-status"></p>
+      <button id="clear-cell" type="button" hidden>Clear cell filter</button>
       <div id="rounds" class="rounds"></div>
+    </details>
+    <details class="panel evidence" id="robustness">
+      <summary>Check how much each series affects the rate</summary>
+      <p class="caption">For each period, remove one measurable series at a time and recompute the pooled rate. The range is a sensitivity check.</p>
+      <div id="robustness-results" class="coverage-chart"></div>
+    </details>
+    <section class="panel evidence" id="practice">
+      <div class="panel-head"><h2>Practice board</h2><button id="export-board" type="button" disabled>Export run sheet</button></div>
+      <p class="caption">Keep decisions, coaching notes and practice outcomes in this browser.</p>
+      <button id="try-practice-example" type="button">Try a synthetic drill example</button>
+      <p id="board-status" class="caption" role="status"></p>
+      <div id="practice-list"></div>
+    </section>
+    <details class="panel evidence" id="coverage">
+      <summary>Find series coverage</summary>
+      <p class="caption">The official index shows match availability. Only the cases with an audit are available for decision review.</p>
+      <label for="coverage-search">Filter by team or map</label>
+      <input id="coverage-search" type="search" placeholder="Team or map">
+      <p id="coverage-status" class="caption" role="status"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Team</th><th scope="col">Map</th><th scope="col">Indexed series</th><th scope="col">Audit</th></tr></thead>
+          <tbody id="coverage-list"></tbody>
+        </table>
+      </div>
     </details>
   </main>
 </body>
